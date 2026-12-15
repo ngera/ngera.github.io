@@ -88,6 +88,7 @@
   .post__title { font-weight: 600; font-size: 14px; color: var(--fg); }
   .post__title:hover { color: var(--accent); }
   .post__summary { margin: 4px 0 0; color: var(--fg-2); }
+  .post__tags { flex-wrap: wrap; gap: 6px; margin-top: var(--sp-2); }
   .post__date { font: 400 var(--fs-cap)/1.4 var(--font-mono); color: var(--fg-3); white-space: nowrap; }
   @media (max-width: 600px) {
     .post { grid-template-columns: 1fr; gap: 6px; }
@@ -216,6 +217,7 @@
   // ── Reports & Blogs ───────────────────────────────────────────────────────
   // Add one entry per write-up. Newest first is not required — they're sorted by date.
   //   kind:    "Report" or "Blog"
+  //   category: one of the CATEGORIES labels above (e.g. "Fin Tech"), shown as a tag
   //   url:     a page on this site ("/RepoName/docs/report.html") or any external link
   //   date:    "YYYY-MM" or "YYYY-MM-DD"
   // Independent reports that aren't tied to a project repo live in /reports/<slug>/ on this site,
@@ -223,6 +225,7 @@
   const POSTS = [
     {
       kind: "Blog",
+      category: "Fin Tech",
       title: "Introducing arbScan: Is That Prediction Market Arbitrage Real?",
       summary: "An introduction to arbScan: how it tells traders on more than one prediction market venue when two contracts that look the same will actually pay the same.",
       url: "/blogs/is-that-prediction-market-arbitrage-real/",
@@ -230,6 +233,7 @@
     },
     {
       kind: "Report",
+      category: "Fin Tech",
       title: "Looks Like Arbitrage, Isn't: A Study of Cross-Venue Prediction Markets",
       summary: "What six weeks of arbScan scans across two regulated prediction market venues showed: why most apparent arbitrage was two different bets, and what settlements, prices and rule changes revealed.",
       url: "/reports/looks-like-arbitrage-isnt/",
@@ -237,6 +241,7 @@
     },
     {
       kind: "Report",
+      category: "Voice AI",
       title: "Evaluating 8 commercial voice AI vendors",
       summary: "An independent evaluation across two production-realistic use cases, scored by two independent quality pipelines.",
       url: "/VoiceModelEvaluation/",
@@ -321,7 +326,7 @@
   function renderPosts() {
     const fromRepos = repos.flatMap(r => {
       const t = (r.topics || []).find(t => POST_TOPICS[t]);
-      return t ? [{ kind: POST_TOPICS[t], title: r.name, summary: r.description,
+      return t ? [{ kind: POST_TOPICS[t], category: r.category, title: r.name, summary: r.description,
                     url: r.has_pages ? `/${r.name}/` : r.html_url, date: r.created_at.slice(0, 10) }] : [];
     });
     const seen = new Set(POSTS.map(p => p.url));
@@ -334,6 +339,7 @@
         <div>
           <a class="post__title" href="${esc(p.url)}">${esc(p.title)}</a>
           ${p.summary ? `<p class="post__summary">${esc(p.summary)}</p>` : ""}
+          ${p.category ? `<div class="row post__tags"><span class="tag">${esc(p.category)}</span></div>` : ""}
         </div>
         <span class="post__date">${p.date ? fmtDate(p.date) : ""}</span>
       </div>`).join("")
