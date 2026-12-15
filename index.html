@@ -81,14 +81,14 @@
 
   /* ── reports / blogs ── */
   .posts { padding: 0; overflow: hidden; }
-  .post { display: grid; grid-template-columns: 84px 1fr auto; gap: var(--sp-3) var(--sp-4); align-items: baseline;
+  .post { display: grid; grid-template-columns: 84px 1fr 112px 92px; gap: var(--sp-3) var(--sp-4); align-items: baseline;
           padding: var(--sp-4) 18px; border-bottom: 1px solid var(--line-soft); }
   .post:last-child { border-bottom: none; }
   .post:hover { background: var(--inset); }
   .post__title { font-weight: 600; font-size: 14px; color: var(--fg); }
   .post__title:hover { color: var(--accent); }
   .post__summary { margin: 4px 0 0; color: var(--fg-2); }
-  .post__tags { flex-wrap: wrap; gap: 6px; margin-top: var(--sp-2); }
+  .post__cat { min-width: 0; }
   .post__date { font: 400 var(--fs-cap)/1.4 var(--font-mono); color: var(--fg-3); white-space: nowrap; }
   @media (max-width: 600px) {
     .post { grid-template-columns: 1fr; gap: 6px; }
@@ -339,8 +339,8 @@
         <div>
           <a class="post__title" href="${esc(p.url)}">${esc(p.title)}</a>
           ${p.summary ? `<p class="post__summary">${esc(p.summary)}</p>` : ""}
-          ${p.category ? `<div class="row post__tags"><span class="tag">${esc(p.category)}</span></div>` : ""}
         </div>
+        <span class="post__cat">${p.category ? `<span class="tag">${esc(p.category)}</span>` : ""}</span>
         <span class="post__date">${p.date ? fmtDate(p.date) : ""}</span>
       </div>`).join("")
       : `<div class="empty" style="margin: 18px;"><strong>Nothing published yet.</strong>
