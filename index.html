@@ -218,7 +218,15 @@
   //   kind:    "Report" or "Blog"
   //   url:     a page on this site ("/RepoName/docs/report.html") or any external link
   //   date:    "YYYY-MM" or "YYYY-MM-DD"
+  // Independent reports that aren't tied to a project repo live in /reports/<slug>/ on this site.
   const POSTS = [
+    {
+      kind: "Report",
+      title: "Looks Like Arbitrage, Isn't: A Study of Cross-Venue Prediction Markets",
+      summary: "Six weeks of scans across two regulated prediction market venues: why most apparent arbitrage was two different bets, and what settlements, prices and rule changes showed.",
+      url: "/reports/looks-like-arbitrage-isnt/",
+      date: "2026-12-06",
+    },
     {
       kind: "Report",
       title: "Evaluating 8 commercial voice AI vendors",
