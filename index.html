@@ -218,12 +218,20 @@
   //   kind:    "Report" or "Blog"
   //   url:     a page on this site ("/RepoName/docs/report.html") or any external link
   //   date:    "YYYY-MM" or "YYYY-MM-DD"
-  // Independent reports that aren't tied to a project repo live in /reports/<slug>/ on this site.
+  // Independent reports that aren't tied to a project repo live in /reports/<slug>/ on this site,
+  // and blog posts in /blogs/<slug>/.
   const POSTS = [
+    {
+      kind: "Blog",
+      title: "Introducing arbScan: Is That Prediction Market Arbitrage Real?",
+      summary: "An introduction to arbScan: how it tells traders on more than one prediction market venue when two contracts that look the same will actually pay the same.",
+      url: "/blogs/is-that-prediction-market-arbitrage-real/",
+      date: "2026-12-06",
+    },
     {
       kind: "Report",
       title: "Looks Like Arbitrage, Isn't: A Study of Cross-Venue Prediction Markets",
-      summary: "Six weeks of scans across two regulated prediction market venues: why most apparent arbitrage was two different bets, and what settlements, prices and rule changes showed.",
+      summary: "What six weeks of arbScan scans across two regulated prediction market venues showed: why most apparent arbitrage was two different bets, and what settlements, prices and rule changes revealed.",
       url: "/reports/looks-like-arbitrage-isnt/",
       date: "2026-12-06",
     },

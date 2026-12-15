@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introducing arbScan: Is That Prediction Market Arbitrage Real? · N Gera</title>
+<meta name="keywords" content="arbitrage, fintech, prediction markets, trading">
+<meta name="description" content="For anyone trading prediction markets on more than one venue: how to tell when two contracts that look the same will actually pay the same.">
+<script src="https://cdn.jsdelivr.net/gh/ngera/caliper@main/caliper.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ngera/caliper@main/caliper.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ngera/caliper@main/accents.css">
+<style>
+  .page { max-width: 820px; margin: 0 auto; width: 100%; }
+  .post-head { padding: 28px; }
+  .post-head .logo { display: inline-block; background: #f4f5f8; border-radius: 10px; padding: 8px 12px; margin-bottom: var(--sp-4); }
+  .post-head .logo img { height: 32px; display: block; }
+  .post-head h1 { margin: 0 0 var(--sp-2); line-height: 1.25; }
+  .byline { color: var(--fg-3); font-size: var(--fs-cap); margin: 0; }
+  .standfirst { color: var(--fg-2); font-size: 16px; line-height: 1.6; margin: var(--sp-3) 0 0; }
+  article { font-size: 15px; line-height: 1.75; color: var(--fg-2); margin-top: var(--sp-5); }
+  article h2 { color: var(--fg); font-size: 21px; margin: 2em 0 .5em; padding-top: .6em; border-top: 1px solid var(--line-soft); }
+  article h3 { color: var(--fg); font-size: 17px; margin: 1.8em 0 .4em; }
+  article strong { color: var(--fg); }
+  article ul { padding-left: 22px; }
+  article li { margin: .35em 0; }
+  figure.shot { margin: 1.4em 0; }
+  figure.shot img { width: 100%; height: auto; display: block; background: #fff; border-radius: 10px; border: 1px solid var(--line); }
+  figure.shot figcaption { font-size: var(--fs-cap); color: var(--fg-3); margin-top: 6px; font-style: italic; }
+  .ask { padding: 20px 24px; margin-top: var(--sp-4); }
+  .ask h2 { border-top: none; margin-top: 0; padding-top: 0; }
+  .back { font-size: var(--fs-cap); }
+  footer.page { font-size: var(--fs-cap); color: var(--fg-3); padding: var(--sp-6) 0; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a href="/" style="color: inherit; text-decoration: none;"><strong style="font-size: 14px;">N Gera</strong></a>
+  <nav class="row" style="gap: 4px;" aria-label="Sections">
+    <a class="tab" href="/#projects">Projects</a>
+    <a class="tab" href="/#writing">Reports &amp; Blogs</a>
+  </nav>
+  <span class="grow"></span>
+  <button class="btn btn--sm btn--secondary btn--icon" data-caliper-toggle="theme" aria-label="Toggle light and dark">
+    <svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg>
+  </button>
+</header>
+
+<main class="page">
+  <p class="back"><a href="/#writing">← All reports and blogs</a></p>
+
+  <section class="card post-head">
+    <span class="logo"><img src="logo.png" alt="arbScan"></span>
+    <span class="pill pill--idle" style="margin-left: 8px; vertical-align: top;">Blog</span>
+    <h1>Introducing arbScan: Is That Prediction Market Arbitrage Real?</h1>
+    <p class="byline"><time datetime="2026-12-06">December 6, 2026</time> · N Gera</p>
+    <p class="standfirst">For anyone trading prediction markets on more than one venue: how to tell when two contracts that look the same will actually pay the same.</p>
+    <div class="row" style="flex-wrap: wrap; gap: 6px; margin-top: var(--sp-3);" aria-label="Tags">
+      <span class="tag">arbitrage</span>
+      <span class="tag">fintech</span>
+      <span class="tag">prediction markets</span>
+      <span class="tag">trading</span>
+    </div>
+  </section>
+
+  <article>
+    <h2>The problem: a gap that isn't free money</h2>
+    <p>If you trade prediction markets on more than one venue, you have probably seen it: the same question, two prices, and a gap that looks like free money. Traders call it arbitrage: buy Yes on one venue, No on the other, and collect the difference whatever happens.</p>
+    <p>In practice, those gaps are rarely what they seem. Over six weeks of scanning two regulated venues, almost every large gap I found was between two contracts that only looked alike. One counted a subgroup of voters and the other counted everyone. One paid No on a drawn match and the other paid 50 cents. One averaged a price over 60 seconds and the other used a trimmed mean.</p>
+    <p>The titles matched. The rules didn't. That is the problem arbScan was built to solve.</p>
+
+    <h2>What arbScan does</h2>
+    <p>arbScan matches contracts across two prediction market venues and checks, rule by rule, whether they are really the same bet. It reads public market data only and never places orders. The screens below use made-up markets.</p>
+    <p>Every matched pair gets one of four verdicts:</p>
+    <ul>
+      <li><strong>Same bet:</strong> in every plausible outcome, both pay the same.</li>
+      <li><strong>Same bet, small residual risk:</strong> they split only on a rare, named event, which is shown.</li>
+      <li><strong>Split in one case:</strong> they pay differently in a plausible situation, with what each side pays and the break-even.</li>
+      <li><strong>Different question:</strong> they look alike but ask different things, with both clauses quoted.</li>
+    </ul>
+    <p>A language model reads the rules and quotes them; code turns that reading into the verdict, and a second, independent check reviews every "same bet" call.</p>
+
+    <h3>1. Is it the same bet?</h3>
+    <p>For every matched pair, arbScan lines up both rulebooks on each point that decides who gets paid: the subject, the deadline, the source of the result, overtime, postponement and other edge cases. Each row quotes both venues word for word, so you can check the verdict yourself in seconds instead of reading two full rulebooks.</p>
+    <figure class="shot"><img src="same-bet.png" alt="A same-bet pair, with both venues' rules side by side and the cheaper venue" loading="lazy">
+      <figcaption>Demo data. A pair that pays the same in every case checked, and the venue that is cheaper for it after fees.</figcaption></figure>
+    <p>When the pair is the same bet, arbScan also shows which venue is cheaper after fees. In the study, one venue was a cent or more cheaper in about a third of comparisons, and which one changed over time.</p>
+    <p>Not every pair is a clean match. The matching table also shows where two contracts differ, and in which situation that difference would change who gets paid. Here, two venues agree on everything except recounts and very late results, so the pair counts as the same bet, with those two cases flagged.</p>
+    <figure class="shot"><img src="matching-table.png" alt="A matching table with four matching points and two that differ in rare cases" loading="lazy">
+      <figcaption>Demo data. A matching table for a pair that is the same bet except in two rare cases.</figcaption></figure>
+
+    <h3>2. Where do the rules split, and what does that cost?</h3>
+    <p>Many pairs are the same bet except in one situation, such as a draw, a postponement or a different way of averaging a price. arbScan names that case, shows what each side pays in it, and works out the break-even: how unlikely the split case must be for the gap to be worth taking.</p>
+    <figure class="shot"><img src="split-case.png" alt="A pair that splits on a draw, with each outcome's payout and the break-even" loading="lazy">
+      <figcaption>Demo data. A 7.5¢ gap that only pays if a draw is less than 15% likely.</figcaption></figure>
+    <p>That turns a gap that looks like arbitrage into a clear question you can answer for yourself: how likely is a draw?</p>
+
+    <h3>3. How much could you actually make?</h3>
+    <p>A gap at the top of the order book usually covers only a few contracts. arbScan walks both venues' order books and works out the profit after fees at every size: how much money goes in, where profit peaks, and where it falls back to zero. It also checks a set of profit targets and says whether each is available now, workable with a resting order, or out of reach.</p>
+    <figure class="shot"><img src="sizing.png" alt="A size curve showing profit rising, peaking and falling as more money is put in, with a table of profit targets" loading="lazy">
+      <figcaption>Demo data. Profit peaks at $14.10 with $665 in; past that, each extra pair costs more than it returns.</figcaption></figure>
+    <p>This is usually where an apparent arbitrage opportunity shrinks. In the study, the verified gaps were worth a few dollars each, because the order books behind them were only a few contracts deep.</p>
+
+    <h3>4. Tell me when something changes</h3>
+    <p>Contract rules are not fixed when you buy. arbScan watches the markets you care about and alerts you when the rules change, a close time moves, the cheaper venue flips, a market lists on the other venue, a result is disputed, a large trade goes through, or a price you set is reached. After settlement, it records whether both venues paid the same, so its own verdicts are checked against what actually happened.</p>
+    <figure class="shot"><img src="alerts.png" alt="An alert feed with a rule change, a cheaper-venue change, a moved close and a settlement" loading="lazy">
+      <figcaption>Demo data. Alerts on a watchlist.</figcaption></figure>
+
+    <h3>5. Right where you trade</h3>
+    <p>A browser side panel follows you as you browse a venue's market page. It shows the matching contract on the other venue, the verdict, both prices after fees and whether you're watching it, with one click to open the same market on the other venue or see the full matching table.</p>
+    <figure class="shot"><img src="side-panel.png" alt="A browser side panel beside a market page, showing the matching contract, verdict and both prices" loading="lazy">
+      <figcaption>Demo data. The side panel next to a market page on Venue A.</figcaption></figure>
+
+    <h3>6. Find and follow what you care about</h3>
+    <p>Search covers every open market on both venues, grouped by matched pair, so one search shows the same question everywhere it is listed. You can watch a single market, a pair, an event, a team or a whole topic, and pick the topics you follow so the lists show what matters to you.</p>
+
+    <h2>What it found</h2>
+    <p>Over six weeks, the checks held up:</p>
+    <ul>
+      <li><strong>No false "same bet" calls.</strong> Of 1,886 pairs arbScan classified as the same bet that later settled at $1 or $0, every one paid the same on both venues.</li>
+      <li><strong>The big gaps were different bets.</strong> Of 118 large gaps it could not verify, 66 were different questions and 51 were the same bet that settles differently in one case.</li>
+      <li><strong>Rules changed often.</strong> More than 10,000 rule changes were recorded in four weeks, a few of them hours before a market closed.</li>
+    </ul>
+    <p>These findings come from running arbScan on both venues for six weeks. The full results are in the research report, <a href="/reports/looks-like-arbitrage-isnt/"><em>Looks Like Arbitrage, Isn't</em></a>.</p>
+
+    <h2>What it doesn't do</h2>
+    <p>arbScan states facts about contracts. It doesn't place trades, pick winners or tell you what to buy. Whether a 7.5¢ gap is worth a 15% chance of a draw is your call; arbScan just makes sure you know that is the question.</p>
+  </article>
+
+  <section class="card ask">
+    <h2>Would you use this?</h2>
+    <p>arbScan isn't publicly available yet. I'm deciding what to build next, and I'd like to hear from people who trade on more than one venue:</p>
+    <ul>
+      <li>Which of these would you use: the same-bet check, the split-case break-even, the cheaper-venue comparison, or rule-change alerts?</li>
+      <li>Where would you want it: a web page, alerts by email or chat, or a panel beside the market you're looking at?</li>
+      <li>Has a rule you didn't read, or a contract that wasn't what it seemed, ever cost you money?</li>
+      <li>Which prediction market platforms do you trade on, and which would you most want covered?</li>
+    </ul>
+    <p>Send me a message through <a href="https://github.com/ngera">GitHub</a>. Even a one-line answer helps.</p>
+  </section>
+</main>
+
+<footer class="page">Screenshots use made-up markets and prices. Not financial advice. <a href="/#writing">More reports and blogs</a></footer>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.2 4.2l1.5 1.5M18.3 18.3l1.5 1.5M2 12h2M20 12h2M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"/></symbol>
+</svg>
+</body>
+</html>
